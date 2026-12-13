@@ -92,7 +92,6 @@ const content = computed(() => {
   gap: 12px;
   padding: 46px 24px 30px;
 }
-.status-card:has(.btn-refresh) { padding-right: 24px; }
 
 .btn-refresh {
   position: absolute;

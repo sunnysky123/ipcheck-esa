@@ -24,19 +24,17 @@
   --ok: #34d399;
   --ok-soft: rgba(52, 211, 153, 0.13);
   --warn: #fbbf24;
-  --warn-soft: rgba(251, 191, 36, 0.12);
-  --danger: #f87171;
   --v4: #7fb0ff;
   --ip: #dce6ff;
 
   --accent: #5b8cff;
+  --accent-soft: rgba(91, 140, 255, 0.13);
   --accent-2: #8b5cf6;
   --aurora-a: rgba(91, 140, 255, 0.34);
   --aurora-b: rgba(139, 92, 246, 0.28);
 
   --radius-lg: 20px;
   --radius-md: 13px;
-  --radius-sm: 9px;
 }
 
 /* —— 亮色主题 —— */
@@ -60,8 +58,6 @@
   --ok: #069669;
   --ok-soft: rgba(6, 150, 105, 0.12);
   --warn: #b45309;
-  --warn-soft: rgba(180, 83, 9, 0.1);
-  --danger: #dc2626;
   --v4: #2563eb;
   --ip: #16336b;
 
@@ -175,10 +171,6 @@ a { color: var(--accent); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes drift-a { to { transform: translate(9vmax, 7vmax) scale(1.12); } }
 @keyframes drift-b { to { transform: translate(-8vmax, -6vmax) scale(1.08); } }
-@keyframes dot-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.72); }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

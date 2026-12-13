@@ -32,7 +32,7 @@ async function copyIp() {
 <template>
   <section class="grid">
     <!-- 公网 IP -->
-    <div class="cell" style="animation-delay: 0.05s; --tone: var(--accent); --tone-bg: rgba(91, 140, 255, 0.13)">
+    <div class="cell" style="animation-delay: 0.05s; --tone: var(--accent); --tone-bg: var(--accent-soft)">
       <div class="cell-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="8.5" />
@@ -68,7 +68,7 @@ async function copyIp() {
     </div>
 
     <!-- 运营商 -->
-    <div class="cell" style="animation-delay: 0.15s; --tone: var(--ok); --tone-bg: rgba(52, 211, 153, 0.13)">
+    <div class="cell" style="animation-delay: 0.15s; --tone: var(--ok); --tone-bg: var(--ok-soft)">
       <div class="cell-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="9" r="2.4" />
@@ -165,7 +165,7 @@ async function copyIp() {
   place-items: center;
   border-radius: 10px;
   color: var(--tone, var(--accent));
-  background: var(--tone-bg, rgba(91, 140, 255, 0.13));
+  background: var(--tone-bg, var(--accent-soft));
 }
 .cell-icon svg { width: 19px; height: 19px; }
 
@@ -230,7 +230,7 @@ async function copyIp() {
 }
 .family.v4 {
   color: var(--v4);
-  background: rgba(91, 140, 255, 0.13);
+  background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px rgba(91, 140, 255, 0.35);
 }
 </style>

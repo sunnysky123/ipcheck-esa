@@ -15,10 +15,6 @@ function storedTheme() {
   return null
 }
 
-function systemTheme() {
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-}
-
 function apply(t) {
   document.documentElement.dataset.theme = t
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_BG[t])
@@ -26,13 +22,14 @@ function apply(t) {
 
 export function useTheme() {
   const media = window.matchMedia('(prefers-color-scheme: light)')
-  const theme = ref(storedTheme() ?? systemTheme())
-  let followSystem = !storedTheme()
+  const stored = storedTheme()
+  const theme = ref(stored ?? (media.matches ? 'light' : 'dark'))
+  let followSystem = !stored
 
   // 系统颜色模式变化时,仅在用户未手动选择主题的情况下跟随切换
   media.addEventListener?.('change', () => {
     if (!followSystem) return
-    theme.value = systemTheme()
+    theme.value = media.matches ? 'light' : 'dark'
     apply(theme.value)
   })
 

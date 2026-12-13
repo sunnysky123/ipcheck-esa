@@ -23,7 +23,7 @@ export function useIpCheck() {
   /** supported | unsupported | unknown */
   const verdict = ref('unknown')
 
-  const server = reactive({
+  const emptyServer = () => ({
     ip: '',
     version: '',
     userAgent: '',
@@ -34,8 +34,10 @@ export function useIpCheck() {
     ms: 0,
   })
 
+  const server = reactive(emptyServer())
+
   function resetServer() {
-    Object.assign(server, { ip: '', version: '', userAgent: '', isp: '', country: '', region: '', city: '', ms: 0 })
+    Object.assign(server, emptyServer())
   }
 
   /**

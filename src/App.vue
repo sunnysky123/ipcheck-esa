@@ -28,7 +28,7 @@ const accessLabel = computed(() => {
         </div>
       </div>
       <button
-        class="icon-btn theme-btn"
+        class="icon-btn"
         :title="theme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'"
         @click="toggle"
       >
@@ -75,7 +75,6 @@ const accessLabel = computed(() => {
   justify-content: space-between;
   gap: 14px;
 }
-.theme-btn { flex: none; }
 .brand {
   display: flex;
   align-items: center;
