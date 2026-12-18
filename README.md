@@ -1,6 +1,6 @@
 # ipcheck-esa
 
-基于 **Vue 3 + Vite** 的 IPv6 连通性检测站,部署在阿里云 **ESA(Edge Security Acceleration)Pages**。检测访问网络是否支持 IPv6,并展示公网 IP、协议版本、运营商与地理位置。
+基于 **Vue 3.6(Vapor 模式)+ Vite** 的 IPv6 连通性检测站,部署在阿里云 **ESA(Edge Security Acceleration)Pages**。检测访问网络是否支持 IPv6,并展示公网 IP、协议版本、运营商与地理位置。
 
 ## 项目结构
 
@@ -11,7 +11,7 @@
 │  └─ getip.js                    # ESA 边缘函数:GET /api/getip
 ├─ src/
 │  ├─ App.vue                     # 页面骨架(头部 / 卡片 / 页脚)
-│  ├─ main.js                     # 应用入口
+│  ├─ main.js                     # 应用入口(createVaporApp 启动 Vapor 运行时)
 │  ├─ style.css                   # 设计令牌 + 全局样式
 │  ├─ composables/useIpCheck.js   # 检测逻辑(边缘节点接口 + IP 族判定)
 │  ├─ composables/useTheme.js     # 亮色/暗色主题切换(默认跟随系统)
@@ -19,7 +19,7 @@
 │     ├─ StatusCard.vue           # IPv6 判定卡片(动态状态球)
 │     └─ InfoGrid.vue             # 详情网格:IP / 版本 / 运营商 / 位置…
 ├─ public/favicon.svg
-└─ vite.config.js                 # 内置本地开发用的 /api/getip mock
+└─ vite.config.js                 # Vapor 编译开关 + 内置本地开发用的 /api/getip mock
 ```
 
 ## 检测原理
@@ -29,7 +29,17 @@
 
 不依赖任何第三方探测 API,服务自身即可完成全部检测。
 
+## Vapor 模式
+
+项目运行在 Vue 3.6 的 **Vapor 模式**下(不再使用虚拟 DOM):
+
+- `vite.config.js` 中通过 `vue({ features: { vapor: true } })` 让所有 `<script setup>` 与模板-only 的 SFC 都以 Vapor 编译;也可在单个 SFC 上显式写 `<script setup vapor>` 按文件开启。
+- `src/main.js` 使用 `createVaporApp(App).mount('#app')` 启动 Vapor 运行时。
+- 注意:Vue 3.6 目前仍处于 RC 阶段(npm `latest` 为 3.5.x),依赖版本写作 `^3.6.0-rc.20`,正式版发布后可升级为 `^3.6.0`;同时 `@vitejs/plugin-vue` 需要 `>=6.1.x` 才支持 Vapor 编译。
+
 ## 本地开发
+
+Node.js 要求:`^20.19.0 || >=22.12.0`(由 Vite 8 / plugin-vue 6 决定,已在 `package.json` 的 `engines` 中声明)。
 
 ```sh
 npm install

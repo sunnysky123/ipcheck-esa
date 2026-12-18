@@ -33,5 +33,9 @@ function edgeFunctionMock() {
 }
 
 export default defineConfig({
-  plugins: [vue(), edgeFunctionMock()],
+  plugins: [
+    // Vapor 模式:所有 <script setup> / 模板-only 的 SFC 都以 Vapor 编译
+    vue({ features: { vapor: true } }),
+    edgeFunctionMock(),
+  ],
 })
